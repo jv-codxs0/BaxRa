@@ -7,260 +7,296 @@
 <title>BaxRa — FREE ROBUX</title>
 <style>
   :root{
-    --bg:#070a0f;
-    --panel:rgba(19,25,34,.75);
-    --line:rgba(255,255,255,.09);
-    --line-2:rgba(255,255,255,.18);
-    --txt:#e9eef5;
-    --muted:#8b97a8;
-    --green:#12d18e;
-    --green-dim:rgba(18,209,142,.14);
-    --silver:#e4ecf6;
-    --danger:#ff6b6b;
+    --ink:#08090c;
+    --panel:rgba(24,21,15,.72);
+    --line:rgba(255,210,74,.16);
+    --line-2:rgba(255,210,74,.38);
+    --txt:#f4efe4;
+    --muted:#a3977e;
+    --gold:#ffd24a;
+    --gold-2:#f0a500;
+    --gold-3:#ffeaa0;
+    --danger:#ff5c5c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
     font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:
-      radial-gradient(900px 500px at 50% -180px, rgba(18,209,142,.16), transparent 70%),
-      radial-gradient(700px 420px at 85% 110%, rgba(70,120,255,.10), transparent 70%),
-      var(--bg);
+      radial-gradient(900px 520px at 50% -200px, rgba(255,180,20,.18), transparent 72%),
+      radial-gradient(700px 460px at 88% 108%, rgba(255,140,0,.10), transparent 70%),
+      var(--ink);
     color:var(--txt);
     min-height:100%;
-    display:flex;
-    justify-content:center;
-    padding:22px 16px 60px;
+    display:flex;justify-content:center;
+    padding:20px 14px 64px;
     -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
   }
   body::before{
-    content:"";
-    position:fixed;inset:0;
-    background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-    background-size:44px 44px;
-    mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 78%);
-    pointer-events:none;
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(255,210,74,.03) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,210,74,.03) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 76%);
   }
+  img{-webkit-user-drag:none;user-select:none}
 
-  /* ---------- brand mark ---------- */
+  /* ================= brand ================= */
   .mark{
-    width:46px;height:46px;border-radius:13px;flex:none;
-    display:grid;place-items:center;
-    font-weight:900;font-size:24px;letter-spacing:-1px;color:#fff;
-    background:linear-gradient(150deg,#3b7bff 0%,#7b3bff 55%,#12d18e 130%);
-    box-shadow:0 10px 24px rgba(80,90,255,.35), inset 0 1px 0 rgba(255,255,255,.35);
-    position:relative;overflow:hidden;
-    text-shadow:0 1px 2px rgba(0,0,0,.35);
-    user-select:none;
+    width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;
+    font-weight:900;font-size:23px;color:#1a1200;
+    background:linear-gradient(155deg,var(--gold-3),var(--gold) 45%,var(--gold-2));
+    box-shadow:0 8px 22px rgba(255,180,20,.35), inset 0 1px 0 rgba(255,255,255,.7);
+    user-select:none;letter-spacing:-1px;
   }
-  .mark::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(160deg,rgba(255,255,255,.42),transparent 55%);
-    mix-blend-mode:overlay;
-  }
-  .mark.xl{width:78px;height:78px;border-radius:22px;font-size:40px}
-  .robux{width:1em;height:1em;display:inline-block;vertical-align:-.12em}
+  .mark.xl{width:76px;height:76px;border-radius:22px;font-size:40px}
 
-  /* ---------- loader ---------- */
+  /* ================= loader ================= */
   #loader{
-    position:fixed;inset:0;z-index:60;
-    display:grid;place-items:center;
-    background:
-      radial-gradient(600px 400px at 50% 30%, rgba(18,209,142,.13), transparent 70%),
-      #06090d;
-    transition:opacity .45s ease, visibility .45s;
+    position:fixed;inset:0;z-index:80;display:grid;place-items:center;
+    background:radial-gradient(620px 420px at 50% 32%, rgba(255,180,20,.16), transparent 70%), #06070a;
+    transition:opacity .5s ease, visibility .5s;
   }
-  #loader.done{opacity:0;visibility:hidden;pointer-events:none}
-  .loadbox{width:min(360px,86vw);text-align:center}
-  .loadbox .mark{margin:0 auto 18px;animation:pulse 1.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-  .loadbrand{font-size:26px;font-weight:900;letter-spacing:-.5px}
-  .loadbrand span{background:linear-gradient(90deg,#3b7bff,#12d18e);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .loadtag{font-size:11px;letter-spacing:.32em;color:var(--muted);margin-top:6px;text-transform:uppercase}
-  .track{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:26px 0 12px}
-  .track > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#3b7bff,#12d18e);box-shadow:0 0 14px rgba(18,209,142,.6)}
-  .loadrow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
-  .loadrow b{color:var(--txt);font-variant-numeric:tabular-nums}
+  #loader.done{opacity:0;visibility:hidden}
+  .loadbox{width:min(350px,86vw);text-align:center}
+  .loadbox .mark{margin:0 auto 18px;animation:pulse 1.7s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.07);filter:brightness(1.15)}}
+  .loadbrand{font-size:27px;font-weight:900;letter-spacing:-.6px}
+  .loadbrand span{
+    background:linear-gradient(90deg,var(--gold),#fff2c0,var(--gold-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .loadtag{font-size:10.5px;letter-spacing:.34em;color:var(--muted);margin-top:7px;text-transform:uppercase}
+  .track{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:26px 0 12px}
+  .track > i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--gold-2),var(--gold-3));box-shadow:0 0 16px rgba(255,200,40,.7)}
+  .loadrow{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted);text-align:left}
+  .loadrow b{color:var(--gold);font-variant-numeric:tabular-nums}
 
-  /* ---------- shell ---------- */
-  .app{width:min(720px,100%);opacity:0;transition:opacity .5s ease}
+  /* ================= shell ================= */
+  .app{width:min(760px,100%);opacity:0;transition:opacity .6s ease}
   .app.on{opacity:1}
 
-  header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-  header h1{font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:1.1}
-  header p{font-size:10.5px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:3px}
-  .limit{
-    margin-left:auto;display:flex;align-items:center;gap:8px;
-    font-size:11.5px;font-weight:600;color:var(--muted);
-    border:1px solid var(--line);border-radius:99px;padding:8px 13px;
-    background:rgba(255,255,255,.03);white-space:nowrap;
-    font-variant-numeric:tabular-nums;
-  }
-  .limit .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-  .limit.locked{color:var(--danger);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.07)}
-  .limit.locked .dot{background:var(--danger);box-shadow:0 0 8px var(--danger)}
-
-  /* live feed ticker */
-  .ticker{
-    display:flex;align-items:center;gap:10px;
-    background:rgba(18,209,142,.06);border:1px solid rgba(18,209,142,.2);
-    border-radius:12px;padding:10px 14px;margin-bottom:16px;
-    font-size:12px;color:#bfe9d8;
-  }
-  .ticker .pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none;animation:blink 1.4s infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  .ticker b{color:#fff}
-
-  .card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:22px;
-    backdrop-filter:blur(14px);
-    box-shadow:0 24px 60px rgba(0,0,0,.45);
-  }
-  .card + .card{margin-top:16px}
-
-  .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px}
-
-  .field{display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.34);border:1px solid var(--line);border-radius:14px;padding:0 15px;transition:border-color .2s, box-shadow .2s}
-  .field:focus-within{border-color:rgba(18,209,142,.55);box-shadow:0 0 0 4px rgba(18,209,142,.10)}
-  .field .robux{font-size:19px;color:var(--silver);opacity:.85}
-  .field input{
-    flex:1;background:none;border:0;outline:0;color:var(--txt);
-    font:inherit;font-size:15px;font-weight:600;padding:15px 0;letter-spacing:.2px;
-  }
-  .field input::placeholder{color:#5c6878;font-weight:500}
-  .field input:disabled{opacity:.5;cursor:not-allowed}
+  header{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+  header h1{font-size:20px;font-weight:900;letter-spacing:-.4px;line-height:1.1}
+  header p{font-size:10px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase;margin-top:4px}
   .badge{
-    font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;
-    background:var(--green-dim);color:var(--green);display:none;
+    margin-left:auto;font-size:10px;font-weight:900;letter-spacing:.14em;
+    color:#1a1200;background:linear-gradient(180deg,var(--gold-3),var(--gold-2));
+    padding:7px 11px;border-radius:8px;text-transform:uppercase;white-space:nowrap;
+    box-shadow:0 6px 16px rgba(255,170,0,.25);
   }
-  .badge.on{display:inline-block}
-  .hint{font-size:11.5px;color:var(--muted);margin-top:9px;min-height:15px}
+
+  /* ================= window bar ================= */
+  .winbar{
+    display:flex;align-items:center;gap:11px;
+    border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,210,74,.05);
+    padding:11px 14px;margin-bottom:16px;
+  }
+  .winbar .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1.6s infinite;flex:none}
+  .winbar .wtxt{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .winbar .wtxt b{color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+  .winbar .wtrack{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;min-width:50px}
+  .winbar .wtrack i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--gold-2),var(--gold-3));transition:width .6s linear}
+  .winbar.low{border-color:rgba(255,92,92,.4);background:rgba(255,92,92,.06)}
+  .winbar.low .pulse{background:var(--danger);box-shadow:0 0 10px var(--danger)}
+  .winbar.low .wtxt b{color:var(--danger)}
+
+  /* ================= cards ================= */
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;
+    backdrop-filter:blur(16px);box-shadow:0 26px 60px rgba(0,0,0,.5);
+  }
+  .card + .card{margin-top:14px}
+  .label{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:12px}
+
+  /* ================= hero ================= */
+  .hero{display:flex;gap:18px;align-items:center}
+  .artwrap{position:relative;flex:none;width:196px}
+  .art{
+    width:196px;aspect-ratio:1;border-radius:20px;overflow:hidden;
+    background:radial-gradient(circle at 50% 45%,#3a2a05,#0d0b06 72%);
+    border:1px solid var(--line-2);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 18px 40px rgba(255,150,0,.16), inset 0 0 40px rgba(255,190,40,.14);
+  }
+  .art img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:screen;opacity:.97}
+  .hero-copy{flex:1;min-width:0}
+  .hero-copy h2{font-size:clamp(20px,4.6vw,27px);font-weight:900;letter-spacing:-.7px;line-height:1.1}
+  .hero-copy h2 em{
+    font-style:normal;
+    background:linear-gradient(95deg,var(--gold-3),var(--gold) 40%,var(--gold-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 14px rgba(255,180,20,.35));
+  }
+  .hero-copy p{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.55;font-weight:500}
+
+  /* interactive balance */
+  .bal{
+    margin-top:13px;display:inline-flex;align-items:center;gap:11px;
+    border:1px solid var(--line);border-radius:14px;padding:9px 14px 9px 9px;
+    background:linear-gradient(180deg,rgba(255,210,74,.12),rgba(255,210,74,.03));
+    cursor:pointer;transition:.18s;user-select:none;
+  }
+  .bal:hover{border-color:var(--line-2);transform:translateY(-1px)}
+  .bal:active{transform:scale(.98)}
+  .bal .ic{
+    width:36px;height:36px;flex:none;display:grid;place-items:center;
+    transition:transform .5s cubic-bezier(.2,1.4,.4,1);
+  }
+  .bal .ic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 8px rgba(255,180,20,.55))}
+  .bal.spin .ic{transform:rotate(360deg) scale(1.16)}
+  .bal .num{
+    font-size:22px;font-weight:900;letter-spacing:-.8px;font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#fff8dd,var(--gold) 60%,var(--gold-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    min-width:2ch;
+  }
+  .bal .cur{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+
+  /* ================= field ================= */
+  .field{display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.4);
+    border:1px solid var(--line);border-radius:14px;padding:0 14px;transition:.2s}
+  .field:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,210,74,.11)}
+  .field .ic{width:20px;height:20px;flex:none;opacity:.8}
+  .field .ic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen}
+  .field input{flex:1;background:none;border:0;outline:0;color:var(--txt);font:inherit;
+    font-size:15px;font-weight:700;padding:15px 0;letter-spacing:.2px;min-width:0}
+  .field input::placeholder{color:#6a6152;font-weight:500}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:9px;min-height:15px;font-weight:600}
   .hint.bad{color:var(--danger)}
-  .hint.good{color:var(--green)}
+  .hint.good{color:var(--gold)}
 
-  /* ---------- options ---------- */
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  /* ================= options ================= */
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .opt{
-    position:relative;text-align:left;cursor:pointer;
-    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
-    border:1px solid var(--line);border-radius:16px;padding:16px;
-    color:var(--txt);font:inherit;transition:.18s;overflow:hidden;
+    position:relative;text-align:left;cursor:pointer;font:inherit;color:var(--txt);
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:16px;padding:15px;transition:.18s;overflow:hidden;
   }
-  .opt:hover:not(:disabled){border-color:var(--line-2);transform:translateY(-2px)}
+  .opt:hover:not(:disabled){border-color:var(--line-2);transform:translateY(-2px);background:linear-gradient(180deg,rgba(255,210,74,.12),rgba(255,255,255,.02))}
   .opt:active:not(:disabled){transform:translateY(0) scale(.99)}
-  .opt .amt{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;letter-spacing:-.5px}
-  .opt .amt .robux{font-size:20px}
-  .opt .meta{font-size:11.5px;color:var(--muted);margin-top:7px;font-weight:600}
-  .opt .tick{
-    position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;
-    border:1px solid var(--line-2);display:grid;place-items:center;font-size:11px;color:transparent;
-    transition:.18s;
-  }
-  .opt.sel{border-color:var(--green);background:linear-gradient(180deg,rgba(18,209,142,.16),rgba(18,209,142,.04));box-shadow:0 0 0 3px rgba(18,209,142,.13)}
-  .opt.sel .tick{background:var(--green);border-color:var(--green);color:#04140e}
-  .opt:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .opt .amt{display:flex;align-items:center;gap:7px;font-size:21px;font-weight:900;letter-spacing:-.6px}
+  .opt .amt img{width:19px;height:19px;object-fit:contain;mix-blend-mode:screen}
+  .opt .meta{font-size:11px;color:var(--muted);margin-top:7px;font-weight:700;line-height:1.45}
+  .opt .tag{display:inline-block;margin-top:9px;font-size:9px;font-weight:900;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+  .opt .tick{position:absolute;top:11px;right:11px;width:19px;height:19px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:10px;color:transparent;transition:.18s}
+  .opt.sel{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,210,74,.18),rgba(255,210,74,.04));
+    box-shadow:0 0 0 3px rgba(255,210,74,.13)}
+  .opt.sel .tick{background:var(--gold);border-color:var(--gold);color:#1a1200}
+  .opt:disabled{opacity:.42;cursor:not-allowed;transform:none}
 
-  /* ---------- tasks ---------- */
-  .tasks{display:none;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  /* ================= tasks ================= */
+  .tasks{display:none}
   .tasks.on{display:block;animation:rise .3s ease}
-  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .taskhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-  .taskhead .count{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
-  .taskhead .count span{color:var(--green)}
-  .prog{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:16px}
-  .prog > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#12d18e,#4fe3b3);transition:width .25s ease;box-shadow:0 0 12px rgba(18,209,142,.6)}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:9px}
+  @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  .taskhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
+  .taskhead .count{font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+  .taskhead .count b{color:var(--gold)}
+  .prog{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:15px}
+  .prog > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold-2),var(--gold-3));
+    transition:width .3s ease;box-shadow:0 0 12px rgba(255,190,40,.65)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .ad{
-    display:flex;align-items:center;gap:9px;text-align:left;
+    display:flex;align-items:center;gap:9px;text-align:left;font:inherit;font-size:12px;font-weight:700;
     background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:11px;
-    padding:11px 12px;color:var(--txt);font:inherit;font-size:12.5px;font-weight:600;
-    cursor:pointer;transition:.15s;overflow:hidden;
+    padding:10px 11px;color:var(--txt);cursor:pointer;transition:.15s;overflow:hidden;
   }
-  .ad:hover:not(.done):not(.busy){background:rgba(255,255,255,.075);border-color:var(--line-2)}
-  .ad:active:not(.done):not(.busy){transform:scale(.97)}
-  .ad .n{
-    width:20px;height:20px;flex:none;border-radius:6px;display:grid;place-items:center;
-    font-size:10.5px;font-weight:800;background:rgba(255,255,255,.08);color:var(--muted);
-  }
+  .ad:hover{background:rgba(255,210,74,.09);border-color:var(--line-2)}
+  .ad:active{transform:scale(.975)}
+  .ad .n{width:19px;height:19px;flex:none;border-radius:6px;display:grid;place-items:center;
+    font-size:10px;font-weight:900;background:rgba(255,255,255,.08);color:var(--muted)}
   .ad .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .ad .ok{font-size:11px;color:var(--green);opacity:0;transform:scale(.6);transition:.2s}
-  .ad.busy{border-color:rgba(59,123,255,.5);background:rgba(59,123,255,.09);cursor:wait}
-  .ad.busy .n{background:#3b7bff;color:#fff}
-  .ad.done{background:rgba(18,209,142,.11);border-color:rgba(18,209,142,.42);cursor:default}
-  .ad.done .n{background:var(--green);color:#04140e}
+  .ad .ok{font-size:10.5px;color:var(--gold);opacity:0;transform:scale(.5);transition:.2s}
+  .ad.done{background:rgba(255,210,74,.12);border-color:rgba(255,210,74,.45)}
+  .ad.done .n{background:var(--gold);color:#1a1200}
   .ad.done .ok{opacity:1;transform:scale(1)}
-  .ad.done .nm{color:#bfe9d8}
+  .ad.done .nm{color:#ffe9b0}
 
-  /* ---------- claim ---------- */
+  /* ================= claim ================= */
   .claim{
-    width:100%;margin-top:18px;padding:16px;border-radius:14px;border:0;cursor:pointer;
-    font:inherit;font-size:15px;font-weight:900;letter-spacing:.4px;color:#04140e;
-    background:linear-gradient(180deg,#2ce8a4,#0fbd80);
-    box-shadow:0 14px 30px rgba(18,209,142,.28);
-    transition:.18s;
+    width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;cursor:pointer;
+    font:inherit;font-size:15px;font-weight:900;letter-spacing:.5px;color:#1a1200;
+    background:linear-gradient(180deg,var(--gold-3),var(--gold) 45%,var(--gold-2));
+    box-shadow:0 14px 32px rgba(255,170,0,.3);transition:.18s;
   }
   .claim:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px)}
-  .claim:active:not(:disabled){transform:translateY(0)}
-  .claim:disabled{background:rgba(255,255,255,.09);color:#66707d;box-shadow:none;cursor:not-allowed}
+  .claim:active:not(:disabled){transform:translateY(0) scale(.995)}
+  .claim:disabled{background:rgba(255,255,255,.08);color:#6f6656;box-shadow:none;cursor:not-allowed}
 
-  /* ---------- result ---------- */
+  /* ================= result ================= */
   .result{display:none}
   .result.on{display:block;animation:rise .4s ease}
-  .rhead{display:flex;align-items:center;gap:13px;margin-bottom:16px}
-  .rhead .ring{
-    width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
-    background:var(--green-dim);border:1px solid rgba(18,209,142,.45);color:var(--green);font-size:19px;
-  }
-  .rhead h2{font-size:16.5px;font-weight:800}
-  .rhead p{font-size:12px;color:var(--muted);margin-top:3px}
-  .rows{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25)}
-  .row{display:flex;justify-content:space-between;gap:14px;padding:13px 15px;font-size:12.5px}
+  .rhead{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+  .rhead .ring{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:rgba(255,210,74,.13);border:1px solid var(--line-2);color:var(--gold);font-size:19px}
+  .rhead h3{font-size:16px;font-weight:900}
+  .rhead p{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .rows{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.3)}
+  .row{display:flex;justify-content:space-between;gap:14px;padding:12px 14px;font-size:12px}
   .row + .row{border-top:1px solid var(--line)}
-  .row span{color:var(--muted);font-weight:600}
-  .row b{font-weight:700;text-align:right;word-break:break-all}
-  .row b.g{color:var(--green)}
-  .queue{
-    margin-top:14px;border:1px dashed rgba(255,255,255,.16);border-radius:14px;padding:14px 15px;
-    font-size:12.5px;line-height:1.6;color:var(--muted);background:rgba(255,255,255,.025);
-  }
+  .row span{color:var(--muted);font-weight:700}
+  .row b{font-weight:800;text-align:right;word-break:break-all}
+  .row b.g{color:var(--gold)}
+  .queue{margin-top:13px;border:1px dashed rgba(255,210,74,.28);border-radius:14px;
+    padding:13px 14px;font-size:12px;line-height:1.65;color:var(--muted);background:rgba(255,210,74,.04)}
   .queue b{color:var(--txt)}
-  .cd{font-variant-numeric:tabular-nums;color:var(--green);font-weight:800}
+  .cd{color:var(--gold);font-weight:900;font-variant-numeric:tabular-nums}
 
-  .foot{text-align:center;font-size:11px;color:#5d6875;margin-top:20px;line-height:1.8}
-  .foot b{color:#8b97a8}
+  .foot{text-align:center;font-size:11px;color:#6b6252;margin-top:18px;line-height:1.9}
+  .foot b{color:#a3977e}
+  .foot button{background:none;border:0;color:var(--gold);font:inherit;font-size:11px;
+    text-decoration:underline;cursor:pointer;opacity:.8}
+  .foot button:hover{opacity:1}
 
-  .conf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:70}
-  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+  /* ================= lock overlay ================= */
+  #lock{
+    position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:20px;
+    background:rgba(6,6,9,.9);backdrop-filter:blur(9px);
+  }
+  #lock.on{display:grid;animation:rise .4s ease}
+  .lockbox{
+    width:min(420px,100%);text-align:center;padding:32px 24px;border-radius:24px;
+    background:linear-gradient(180deg,rgba(30,25,15,.95),rgba(14,12,9,.95));
+    border:1px solid var(--line-2);box-shadow:0 30px 80px rgba(0,0,0,.7);
+  }
+  .lockbox .ic{width:78px;margin:0 auto 16px;opacity:.95;filter:drop-shadow(0 0 22px rgba(255,170,0,.4))}
+  .lockbox .ic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen}
+  .lockbox h2{font-size:20px;font-weight:900;letter-spacing:-.5px}
+  .lockbox p{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.65}
+  .bigcd{
+    margin:18px 0 6px;font-size:34px;font-weight:900;letter-spacing:-1px;
+    font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#fff8dd,var(--gold) 55%,var(--gold-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .locknote{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#6b6252;font-weight:800}
 
-  @media(max-width:520px){
+  /* ================= particles ================= */
+  .pt{position:fixed;pointer-events:none;z-index:75;font-size:15px;font-weight:900;
+    color:var(--gold);text-shadow:0 0 10px rgba(255,180,20,.8);animation:ptup .95s ease-out forwards}
+  @keyframes ptup{to{transform:translateY(-52px) scale(1.3);opacity:0}}
+  .conf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:75}
+  @keyframes fall{to{transform:translateY(106vh) rotate(720deg);opacity:0}}
+
+  @media(max-width:560px){
+    .hero{flex-direction:column;align-items:flex-start;gap:14px}
+    .artwrap,.art{width:100%;max-width:230px}
     .opts{grid-template-columns:1fr}
     .grid{grid-template-columns:1fr 1fr}
     header h1{font-size:18px}
-    .limit{font-size:10.5px;padding:7px 11px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   }
 </style>
 </head>
 <body>
 
-<!-- Reusable Robux Icon Symbol -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f2f7fd"/><stop offset="1" stop-color="#9fadbd"/>
-    </linearGradient>
-    <symbol id="robux-icon" viewBox="0 0 64 64">
-      <path d="M32 3 58 17v30L32 61 6 47V17z" fill="url(#rg)" stroke="#cfdae7" stroke-width="2"/>
-      <path d="M23 18h19a10 10 0 0 1 3 19l8 11h-12l-6-9h-3v9H23zm9 8v7h9a3.5 3.5 0 0 0 0-7z" fill="#39424e"/>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- ============ LOADER ============ -->
+<!-- ================= LOADER ================= -->
 <div id="loader">
   <div class="loadbox">
     <div class="mark xl">B</div>
@@ -271,7 +307,18 @@
   </div>
 </div>
 
-<!-- ============ APP ============ -->
+<!-- ================= LOCK ================= -->
+<div id="lock">
+  <div class="lockbox">
+    <div class="ic"><img src="robux-icon.png" alt="Robux" onerror="this.style.display='none'"></div>
+    <h2>Come back soon</h2>
+    <p>Your 2-hour access window has ended.<br>Access reopens automatically in:</p>
+    <div class="bigcd" id="lockCd">12:00:00</div>
+    <div class="locknote">No action needed</div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
 <main class="app" id="app">
   <header>
     <div class="mark">B</div>
@@ -279,58 +326,73 @@
       <h1>BaxRa</h1>
       <p>Free Robux</p>
     </div>
-    <div class="limit" id="limitPill"><span class="dot"></span><span id="limitText">Limit 1 hr</span></div>
+    <div class="badge">Live</div>
   </header>
 
-  <div class="ticker">
-    <span class="pulse-dot"></span>
-    <span id="tickerText"><b>ShadowBlox_99</b> just queued <b>1,500 Robux</b></span>
+  <div class="winbar" id="winbar">
+    <span class="pulse"></span>
+    <span class="wtxt">Access window <b id="winTxt">2:00:00</b> left</span>
+    <span class="wtrack"><i id="winBar"></i></span>
   </div>
+
+  <!-- hero -->
+  <section class="card">
+    <div class="hero">
+      <div class="artwrap">
+        <div class="art">
+          <img src="robux-banner.png" alt="Robux"
+               onerror="this.parentNode.style.background='radial-gradient(circle at 50% 40%,#4a3606,#0d0b06 70%)';this.remove()">
+        </div>
+      </div>
+      <div class="hero-copy">
+        <h2>Free <em>Robux</em><br>Generator</h2>
+        <p>Pick a pack, tap through the offers, and your Robux gets queued for overnight delivery.</p>
+        <div class="bal" id="bal" role="button" tabindex="0" aria-label="Robux balance, tap for bonus">
+          <span class="ic"><img src="robux-icon.png" alt="" onerror="this.replaceWith(fallbackIcon())"></span>
+          <span class="num" id="counter">0</span>
+          <span class="cur">Robux</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- username -->
   <section class="card">
     <div class="label">Roblox Username</div>
     <div class="field">
-      <svg class="robux" aria-hidden="true"><use href="#robux-icon"/></svg>
+      <span class="ic"><img src="robux-icon.png" alt="" onerror="this.replaceWith(fallbackIcon())"></span>
       <input id="user" type="text" maxlength="20" spellcheck="false" autocomplete="off"
-             placeholder="Enter your username">
-      <span class="badge" id="userBadge">VERIFIED</span>
+             placeholder="Enter your username" aria-label="Roblox username">
     </div>
     <div class="hint" id="hint">3–20 characters · letters, numbers, underscore</div>
   </section>
 
   <!-- options -->
-  <section class="card" id="optCard">
+  <section class="card">
     <div class="label">Choose Option</div>
     <div class="opts">
-      <button class="opt" data-amt="500">
+      <button class="opt" data-amt="500" type="button">
         <span class="tick">✓</span>
-        <div class="amt">
-          <svg class="robux" aria-hidden="true"><use href="#robux-icon"/></svg>
-          500
-        </div>
+        <div class="amt"><img src="robux-icon.png" alt="" onerror="this.remove()">500</div>
         <div class="meta">Complete Tasks: 10 Clicked Ads</div>
+        <span class="tag">Monetag</span>
       </button>
-
-      <button class="opt" data-amt="1500">
+      <button class="opt" data-amt="1500" type="button">
         <span class="tick">✓</span>
-        <div class="amt">
-          <svg class="robux" aria-hidden="true"><use href="#robux-icon"/></svg>
-          1,500
-        </div>
+        <div class="amt"><img src="robux-icon.png" alt="" onerror="this.remove()">1500</div>
         <div class="meta">Complete Tasks: 20 Clicked Ads</div>
+        <span class="tag">Monetag</span>
       </button>
     </div>
 
-    <!-- tasks -->
     <div class="tasks" id="tasks">
       <div class="taskhead">
-        <div class="label" style="margin:0">Complete Tasks (Tap each to verify)</div>
-        <div class="count"><span id="done">0</span> / <span id="need">0</span> ads</div>
+        <div class="label" style="margin:0">Complete Tasks</div>
+        <div class="count"><b id="done">0</b> / <span id="need">0</span> ads</div>
       </div>
       <div class="prog"><i id="progBar"></i></div>
       <div class="grid" id="grid"></div>
-      <button class="claim" id="claim" disabled>CLAIM ROBUX</button>
+      <button class="claim" id="claim" type="button" disabled>CLAIM ROBUX</button>
     </div>
   </section>
 
@@ -339,7 +401,7 @@
     <div class="rhead">
       <div class="ring">✓</div>
       <div>
-        <h2>Request Submitted</h2>
+        <h3>Request Submitted</h3>
         <p>Your Robux is queued for delivery.</p>
       </div>
     </div>
@@ -351,50 +413,75 @@
       <div class="row"><span>Delivery window</span><b id="rWin">—</b></div>
     </div>
     <div class="queue">
-      Robux will not arrive instantly. Deliveries are processed overnight — expect your Robux
-      around <b>1:00 AM – 2:00 AM</b>. Estimated time remaining: <span class="cd" id="rCd">—</span>
+      Robux is never instant. Deliveries run overnight — expect it between
+      <b>1:00 AM and 2:00 AM</b>. Estimated wait: <span class="cd" id="rCd">—</span>
     </div>
   </section>
 
   <p class="foot">
     <b>BaxRa</b> · Free Robux panel<br>
-    Limit: 1 request per hour · Delivery between 1:00 AM and 2:00 AM
+    2-hour access window · 12-hour reset · delivery 1:00–2:00 AM<br>
+    <button id="reset" type="button">reset my limit</button>
   </p>
 </main>
 
 <script>
 (() => {
   "use strict";
-  const $ = (s, r = document) => r.querySelector(s);
 
-  /* ---------------- audio blips ---------------- */
+  /* ==========================================================
+     CONFIG — put your Monetag direct link here
+     ========================================================== */
+  const MONETAG = "https://otieu.com/4/0000000";
+
+  const WINDOW_MS = 2 * 60 * 60 * 1000;   // 2 hour access
+  const LOCK_MS   = 12 * 60 * 60 * 1000;  // 12 hour cooldown
+  const CLAIM_CD  = 15 * 60 * 1000;       // 15 min between claims
+  const NEED = { 500: 10, 1500: 20 };
+
+  const $ = s => document.querySelector(s);
+  const KEY = "baxra_v2";
+
+  /* ---------- sound ---------- */
   let ac = null;
-  const beep = (freq, dur = 0.07, type = "sine", vol = 0.05) => {
+  const beep = (f, d = .07, t = "sine", v = .05) => {
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
       const o = ac.createOscillator(), g = ac.createGain();
-      o.type = type; o.frequency.value = freq;
-      g.gain.setValueAtTime(vol, ac.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+      o.type = t; o.frequency.value = f;
+      g.gain.setValueAtTime(v, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d);
       o.connect(g).connect(ac.destination);
-      o.start(); o.stop(ac.currentTime + dur);
+      o.start(); o.stop(ac.currentTime + d);
     } catch (e) {}
   };
 
-  /* ---------------- loader (3.8s) ---------------- */
-  const bar = $("#loadBar"), pctEl = $("#loadPct"), stepEl = $("#loadStep");
+  /* ---------- svg fallback icon ---------- */
+  window.fallbackIcon = () => {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 64 64");
+    s.setAttribute("width", "100%"); s.setAttribute("height", "100%");
+    s.innerHTML = '<path d="M32 3 58 17v30L32 61 6 47V17z" fill="#ffd24a"/>' +
+                  '<path d="M24 18h18v8H32v4h8v8h-8v8h-8z" fill="#0a0a0c"/>';
+    return s;
+  };
+
+  /* ==========================================================
+     LOADER (10s)
+     ========================================================== */
   const STEPS = [
-    [0,   "Initializing secure session…"],
-    [20,  "Connecting to Roblox services…"],
-    [45,  "Verifying account signature…"],
-    [70,  "Fetching available offers…"],
-    [90,  "Preparing Robux pipeline…"]
+    [0,  "Initializing secure session…"],
+    [16, "Connecting to Roblox services…"],
+    [36, "Verifying account signature…"],
+    [58, "Fetching available offers…"],
+    [78, "Preparing Robux pipeline…"],
+    [94, "Almost ready…"]
   ];
-  const DUR = 3800;
-  const t0 = performance.now();
+  const DUR = 10000, t0 = performance.now();
+  const bar = $("#loadBar"), pctEl = $("#loadPct"), stepEl = $("#loadStep");
   let finished = false;
 
-  function frame(now) {
+  (function frame(now) {
     const p = Math.min(100, ((now - t0) / DUR) * 100);
     bar.style.width = p + "%";
     pctEl.textContent = Math.floor(p) + "%";
@@ -402,38 +489,134 @@
     if (s) stepEl.textContent = s[1];
     if (p < 100) requestAnimationFrame(frame);
     else if (!finished) endLoad();
-  }
-  requestAnimationFrame(frame);
+  })(performance.now());
 
   function endLoad() {
     finished = true;
     stepEl.textContent = "Ready";
-    beep(660, 0.09, "triangle", 0.06);
-    setTimeout(() => beep(880, 0.12, "triangle", 0.06), 110);
+    beep(620, .09, "triangle", .06);
+    setTimeout(() => beep(880, .13, "triangle", .06), 110);
     setTimeout(() => {
       $("#loader").classList.add("done");
       $("#app").classList.add("on");
-      if (!state.claimed) $("#user").focus({ preventScroll: true });
-    }, 350);
+      boot();
+    }, 420);
   }
 
-  /* ---------------- live ticker ---------------- */
-  const FEED = [
-    ["ShadowBlox_99", "1,500 Robux"],
-    ["KylaPlaysPH", "500 Robux"],
-    ["xX_DarkKnight_Xx", "1,500 Robux"],
-    ["MochiQueen24", "500 Robux"],
-    ["ZedricBuilds", "1,500 Robux"]
-  ];
-  let feedIdx = 0;
-  setInterval(() => {
-    feedIdx = (feedIdx + 1) % FEED.length;
-    const [u, a] = FEED[feedIdx];
-    $("#tickerText").innerHTML = `<b>${u}</b> just queued <b>${a}</b>`;
-  }, 4200);
+  /* ==========================================================
+     STATE
+     ========================================================== */
+  const st = { sessionStart: 0, lastClaim: 0, earned: 0, amt: 0, need: 0, done: 0 };
 
-  /* ---------------- state ---------------- */
-  const NEED = { 500: 10, 1500: 20 };
+  function readState() {
+    let d = {};
+    try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    const now = Date.now();
+    const start = +d.sessionStart || 0;
+    if (!start || now >= start + WINDOW_MS + LOCK_MS) {
+      st.sessionStart = now;
+    } else {
+      st.sessionStart = start;
+    }
+    st.lastClaim = +d.lastClaim || 0;
+    st.earned = +d.earned || 0;
+    save();
+  }
+  const save = () => localStorage.setItem(KEY,
+    JSON.stringify({ sessionStart: st.sessionStart, lastClaim: st.lastClaim, earned: st.earned }));
+
+  const locked = () => Date.now() >= st.sessionStart + WINDOW_MS &&
+                        Date.now() < st.sessionStart + WINDOW_MS + LOCK_MS;
+  const claimReady = () => Date.now() >= st.lastClaim + CLAIM_CD;
+
+  /* ==========================================================
+     BOOT
+     ========================================================== */
+  function boot() {
+    readState();
+    paintCounter(st.earned);
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ==========================================================
+     INTERACTIVE BALANCE
+     ========================================================== */
+  const bal = $("#bal"), counter = $("#counter");
+  let shown = 0;
+
+  function paintCounter(v) {
+    shown = v;
+    counter.textContent = v.toLocaleString();
+  }
+  function addRobux(n, ev) {
+    st.earned += n; save();
+    const from = shown, to = st.earned, start = performance.now();
+    (function anim(t) {
+      const k = Math.min(1, (t - start) / 420);
+      paintCounter(Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(anim);
+    })(performance.now());
+    if (ev) spawnParticles(ev.clientX, ev.clientY, "+" + n);
+  }
+
+  function spin() {
+    bal.classList.add("spin");
+    setTimeout(() => bal.classList.remove("spin"), 520);
+  }
+
+  bal.addEventListener("click", e => {
+    spin(); beep(940, .07, "triangle", .05);
+    addRobux(5 + Math.floor(Math.random() * 11), e);
+  });
+  bal.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bal.click(); }
+  });
+
+  function spawnParticles(x, y, text) {
+    const d = document.createElement("div");
+    d.className = "pt";
+    d.textContent = text;
+    d.style.left = x + "px";
+    d.style.top = y + "px";
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 1000);
+  }
+
+  /* ==========================================================
+     USERNAME
+     ========================================================== */
+  const user = $("#user"), hint = $("#hint");
+  const validName = v => /^[A-Za-z0-9_]{3,20}$/.test(v.trim());
+
+  user.addEventListener("input", () => {
+    const v = user.value.trim();
+    hint.classList.remove("bad", "good");
+    if (!v) hint.textContent = "3–20 characters · letters, numbers, underscore";
+    else if (!validName(v)) { hint.textContent = "Invalid username format"; hint.classList.add("bad"); }
+    else { hint.textContent = "Looks good — ready to verify"; hint.classList.add("good"); }
+    syncClaim();
+  });
+
+  /* ==========================================================
+     OPTIONS
+     ========================================================== */
+  document.querySelectorAll(".opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      document.querySelectorAll(".opt").forEach(b => b.classList.remove("sel"));
+      btn.classList.add("sel");
+      st.amt = +btn.dataset.amt;
+      st.need = NEED[st.amt];
+      st.done = 0;
+      buildTasks();
+      beep(500, .06, "square", .045);
+    });
+  });
+
+  /* ==========================================================
+     TASKS (Monetag)
+     ========================================================== */
   const ADS = [
     "Trading Empire", "Pet Simulator Hub", "Obby Mega Pack", "Tycoon Legends",
     "Bloxburg Deals", "Ninja Arena", "Racing Legends", "Tower Defense X",
@@ -441,142 +624,87 @@
     "Mining Simulator", "Fashion Studio", "Horror Nights", "Anime Clash",
     "Builder's Sandbox", "Space Frontier", "Cooking Battles", "Parkour Pro"
   ];
-  const state = { amt: 0, need: 0, done: 0, claimed: false, cooldown: 0 };
-
-  /* ---------------- username ---------------- */
-  const user = $("#user"), hint = $("#hint"), userBadge = $("#userBadge");
-  const validName = v => /^[A-Za-z0-9_]{3,20}$/.test(v.trim());
-  let checkTimer = null;
-
-  user.addEventListener("input", () => {
-    const v = user.value.trim();
-    clearTimeout(checkTimer);
-    userBadge.classList.remove("on");
-    hint.classList.remove("bad", "good");
-
-    if (!v) {
-      hint.textContent = "3–20 characters · letters, numbers, underscore";
-    } else if (!validName(v)) {
-      hint.textContent = "Invalid username format";
-      hint.classList.add("bad");
-    } else {
-      hint.textContent = "Checking Roblox profile…";
-      checkTimer = setTimeout(() => {
-        if (validName(user.value.trim())) {
-          hint.textContent = "Player profile found";
-          hint.classList.add("good");
-          userBadge.classList.add("on");
-        }
-      }, 450);
-    }
-    syncClaim();
-  });
-
-  /* ---------------- option select ---------------- */
-  document.querySelectorAll(".opt").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (btn.disabled) return;
-      document.querySelectorAll(".opt").forEach(b => b.classList.remove("sel"));
-      btn.classList.add("sel");
-      state.amt = +btn.dataset.amt;
-      state.need = NEED[state.amt];
-      state.done = 0;
-      state.claimed = false;
-      buildTasks();
-      beep(520, 0.06, "square", 0.045);
-    });
-  });
-
-  /* ---------------- tasks ---------------- */
   const grid = $("#grid"), tasks = $("#tasks"), progBar = $("#progBar");
   const doneEl = $("#done"), needEl = $("#need"), claimBtn = $("#claim");
 
   function buildTasks() {
     grid.innerHTML = "";
-    const pool = ADS.slice().sort(() => Math.random() - 0.5);
-    for (let i = 0; i < state.need; i++) {
+    const pool = ADS.slice().sort(() => Math.random() - .5);
+    for (let i = 0; i < st.need; i++) {
       const b = document.createElement("button");
-      b.className = "ad";
       b.type = "button";
+      b.className = "ad";
       b.innerHTML = `<span class="n">${i + 1}</span><span class="nm">${pool[i % pool.length]}</span><span class="ok">✓</span>`;
-      b.addEventListener("click", () => hit(b, pool[i % pool.length]));
+      b.addEventListener("click", e => hit(b, e));
       grid.appendChild(b);
     }
     tasks.classList.add("on");
-    needEl.textContent = state.need;
+    needEl.textContent = st.need;
     doneEl.textContent = "0";
     progBar.style.width = "0%";
-    claimBtn.textContent = "CLAIM " + state.amt.toLocaleString() + " ROBUX";
     syncClaim();
   }
 
-  function hit(b, name) {
-    if (b.classList.contains("done") || b.classList.contains("busy") || state.claimed) return;
-    b.classList.add("busy");
-    const nmEl = b.querySelector(".nm");
-    nmEl.textContent = "Verifying…";
-    beep(380, 0.04, "sine", 0.03);
+  function hit(b, ev) {
+    if (b.classList.contains("done")) {
+      window.open(MONETAG, "_blank", "noopener");
+      return;
+    }
+    // open the Monetag offer
+    window.open(MONETAG, "_blank", "noopener");
 
-    setTimeout(() => {
-      if (state.claimed) return;
-      b.classList.remove("busy");
-      b.classList.add("done");
-      nmEl.textContent = name;
-      state.done++;
-      doneEl.textContent = state.done;
-      progBar.style.width = (state.done / state.need) * 100 + "%";
-      beep(430 + state.done * 22, 0.05, "square", 0.04);
-      if (state.done === state.need) beep(760, 0.14, "triangle", 0.06);
-      syncClaim();
-    }, 900);
+    b.classList.add("done");
+    st.done++;
+    doneEl.textContent = st.done;
+    progBar.style.width = (st.done / st.need) * 100 + "%";
+    beep(420 + st.done * 20, .05, "square", .04);
+    if (ev) spawnParticles(ev.clientX, ev.clientY, "+" + Math.round(st.amt / st.need));
+    addRobux(Math.round(st.amt / st.need));
+    if (st.done === st.need) { beep(760, .15, "triangle", .06); spin(); }
+    syncClaim();
   }
 
   function syncClaim() {
-    const ok = !state.claimed && state.cooldown <= Date.now() &&
-               state.amt > 0 && state.done >= state.need && validName(user.value);
+    const ok = !locked() && claimReady() && st.amt > 0 && st.done >= st.need && validName(user.value);
     claimBtn.disabled = !ok;
+    if (locked()) claimBtn.textContent = "ACCESS WINDOW CLOSED";
+    else if (!claimReady()) claimBtn.textContent = "NEXT CLAIM IN " + clock(st.lastClaim + CLAIM_CD - Date.now());
+    else if (st.amt) claimBtn.textContent = "CLAIM " + st.amt.toLocaleString() + " ROBUX";
+    else claimBtn.textContent = "CLAIM ROBUX";
   }
 
-  /* ---------------- claim ---------------- */
+  /* ==========================================================
+     CLAIM
+     ========================================================== */
   const result = $("#result");
-
-  function renderReceipt(data) {
-    $("#rUser").textContent = data.user;
-    $("#rAmt").textContent = data.amt;
-    $("#rTasks").textContent = data.tasks;
-    $("#rRef").textContent = data.ref;
-    $("#rWin").textContent = windowLabel();
-    result.classList.add("on");
-  }
 
   claimBtn.addEventListener("click", () => {
     if (claimBtn.disabled) return;
-    state.claimed = true;
-    state.cooldown = Date.now() + 3600 * 1000;
+    st.lastClaim = Date.now(); save();
 
-    const receipt = {
-      user: user.value.trim(),
-      amt: state.amt.toLocaleString() + " Robux",
-      tasks: state.done + " / " + state.need,
-      ref: "BX-" + Math.random().toString(36).slice(2, 8).toUpperCase()
-    };
+    $("#rUser").textContent = user.value.trim();
+    $("#rAmt").textContent = st.amt.toLocaleString() + " Robux";
+    $("#rTasks").textContent = st.done + " / " + st.need;
+    $("#rRef").textContent = "BX-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    $("#rWin").textContent = windowLabel();
 
-    localStorage.setItem("baxra_cd", state.cooldown);
-    localStorage.setItem("baxra_receipt", JSON.stringify(receipt));
-
-    renderReceipt(receipt);
     tasks.classList.remove("on");
-    user.disabled = true;
-    claimBtn.disabled = true;
-
-    beep(880, 0.12, "triangle", 0.06);
-    setTimeout(() => beep(1180, 0.16, "triangle", 0.05), 120);
+    result.classList.add("on");
+    beep(880, .12, "triangle", .06);
+    setTimeout(() => beep(1180, .16, "triangle", .05), 120);
     confetti();
-    tickLimit();
+    syncClaim();
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+    // new round once cooldown clears
+    setTimeout(() => {
+      if (!locked()) { st.done = 0; if (st.amt) buildTasks(); }
+    }, CLAIM_CD + 50);
   });
 
-  /* ---------------- delivery window ---------------- */
+  /* ==========================================================
+     DELIVERY WINDOW
+     ========================================================== */
   function nextWindow() {
     const d = new Date();
     d.setHours(1, 0, 0, 0);
@@ -585,76 +713,69 @@
   }
   function windowLabel() {
     const w = nextWindow();
-    const today = new Date();
-    const same = w.toDateString() === today.toDateString();
+    const same = w.toDateString() === new Date().toDateString();
     return (same ? "Tonight " : "Tomorrow ") + "1:00 AM – 2:00 AM";
   }
-  function cdText(ms) {
+  function clock(ms) {
     if (ms < 0) ms = 0;
     const h = Math.floor(ms / 3600000);
     const m = Math.floor((ms % 3600000) / 60000);
     const s = Math.floor((ms % 60000) / 1000);
-    return (h ? h + "h " : "") + String(m).padStart(2, "0") + "m " + String(s).padStart(2, "0") + "s";
+    return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+             : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
-  /* ---------------- limit / cooldown ---------------- */
-  const pill = $("#limitPill"), limitText = $("#limitText");
-  const saved = +localStorage.getItem("baxra_cd") || 0;
-  if (saved > Date.now()) {
-    state.cooldown = saved;
-    state.claimed = true;
-    user.disabled = true;
-    let savedReceipt = { user: "—", amt: "—", tasks: "—", ref: "—" };
-    try {
-      const parsed = JSON.parse(localStorage.getItem("baxra_receipt"));
-      if (parsed) savedReceipt = parsed;
-    } catch (e) {}
-    renderReceipt(savedReceipt);
-    document.querySelectorAll(".opt").forEach(b => b.disabled = true);
-  } else if (saved) {
-    localStorage.removeItem("baxra_cd");
-    localStorage.removeItem("baxra_receipt");
-  }
+  /* ==========================================================
+     TICK — window / lock / counters
+     ========================================================== */
+  const winbar = $("#winbar"), winTxt = $("#winTxt"), winBar = $("#winBar");
+  const lockEl = $("#lock"), lockCd = $("#lockCd"), rCd = $("#rCd");
 
-  function tickLimit() {
-    const left = state.cooldown - Date.now();
-    if (left > 0) {
-      pill.classList.add("locked");
-      limitText.textContent = "Limit 1 hr · " + cdText(left);
-      document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+  function tick() {
+    const now = Date.now();
+    const end = st.sessionStart + WINDOW_MS;
+    const left = end - now;
+
+    if (locked()) {
+      lockEl.classList.add("on");
+      document.body.style.overflow = "hidden";
+      lockCd.textContent = clock(st.sessionStart + WINDOW_MS + LOCK_MS - now);
       claimBtn.disabled = true;
+      document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+      if (lockCd.textContent === "0:00:00") { readState(); lockEl.classList.remove("on"); }
     } else {
-      if (state.cooldown) {
-        state.cooldown = 0;
-        localStorage.removeItem("baxra_cd");
-        localStorage.removeItem("baxra_receipt");
-        state.claimed = false;
-        user.disabled = false;
-        pill.classList.remove("locked");
-        limitText.textContent = "Limit 1 hr";
-        document.querySelectorAll(".opt").forEach(b => b.disabled = false);
-        result.classList.remove("on");
-        syncClaim();
-      } else {
-        limitText.textContent = "Limit 1 hr";
-      }
+      lockEl.classList.remove("on");
+      document.body.style.overflow = "";
+      winTxt.textContent = clock(left);
+      winBar.style.width = Math.max(0, Math.min(100, (left / WINDOW_MS) * 100)) + "%";
+      winbar.classList.toggle("low", left < 15 * 60000);
+      document.querySelectorAll(".opt").forEach(b => b.disabled = false);
+      syncClaim();
     }
-    const cd = $("#rCd");
-    if (cd) cd.textContent = cdText(nextWindow() - Date.now());
-  }
-  setInterval(tickLimit, 1000);
-  tickLimit();
 
-  /* ---------------- confetti ---------------- */
+    if (rCd) rCd.textContent = clock(nextWindow() - now);
+  }
+
+  /* ==========================================================
+     RESET
+     ========================================================== */
+  $("#reset").addEventListener("click", () => {
+    localStorage.removeItem(KEY);
+    location.reload();
+  });
+
+  /* ==========================================================
+     CONFETTI
+     ========================================================== */
   function confetti() {
-    const colors = ["#12d18e", "#3b7bff", "#7b3bff", "#e4ecf6", "#2ce8a4"];
-    for (let i = 0; i < 44; i++) {
+    const c = ["#ffd24a", "#ffeaa0", "#f0a500", "#fff8dd", "#ffb020"];
+    for (let i = 0; i < 46; i++) {
       const d = document.createElement("div");
       d.className = "conf";
       d.style.left = Math.random() * 100 + "vw";
       d.style.top = "-14px";
-      d.style.background = colors[(Math.random() * colors.length) | 0];
-      d.style.animation = `fall ${1.5 + Math.random() * 1.4}s linear ${Math.random() * 0.5}s forwards`;
+      d.style.background = c[(Math.random() * c.length) | 0];
+      d.style.animation = `fall ${1.5 + Math.random() * 1.4}s linear ${Math.random() * .5}s forwards`;
       document.body.appendChild(d);
       setTimeout(() => d.remove(), 3600);
     }
